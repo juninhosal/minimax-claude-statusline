@@ -46,6 +46,25 @@ pip install .
 
 > Also works with `pip install -e .` for development mode installation.
 
+### Build and distribution
+
+To generate distribution files (wheel and tarball):
+
+```bash
+# Install build dependency
+pip install build
+
+# Generate packages
+python3 -m build
+
+# Install built package globally
+pip install dist/minimax_statusline-1.0.0-py3-none-any.whl
+```
+
+Files generated in `dist/`:
+- `minimax_statusline-1.0.0-py3-none-any.whl` - Wheel (fast installation)
+- `minimax_statusline-1.0.0.tar.gz` - Source tarball
+
 ## Usage
 
 ### Check usage manually
@@ -255,6 +274,25 @@ pip install .
 ```
 
 > Tambem funciona com `pip install -e .` para instalacao em modo desenvolvimento.
+
+### Build e distribuicao
+
+Para gerar os arquivos de distribuicao ( wheel e tarball ):
+
+```bash
+# Instalar dependencia de build
+pip install build
+
+# Gerar os pacotes
+python3 -m build
+
+# Instalar o pacote built globalmente
+pip install dist/minimax_statusline-1.0.0-py3-none-any.whl
+```
+
+Arquivos gerados em `dist/`:
+- `minimax_statusline-1.0.0-py3-none-any.whl` - Wheel (instalacao rapida)
+- `minimax_statusline-1.0.0.tar.gz` - Source tarball
 
 ## Uso
 
