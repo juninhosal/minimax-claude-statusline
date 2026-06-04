@@ -8,11 +8,11 @@ Usage:
     python -m minimax_statusline.check_usage [model_name]
 
     # Example:
-    python -m minimax_statusline.check_usage MiniMax-M*
+    python -m minimax_statusline.check_usage general
 
 Environment variables:
     MINIMAX_API_KEY       Your MiniMax API key (required)
-    MINIMAX_MODEL         Model name to filter (default: MiniMax-M*)
+    MINIMAX_MODEL         Model name to filter (default: general)
     MINIMAX_ENV_PATH      Path to .env file (optional)
 """
 
@@ -106,12 +106,12 @@ def get_i18n():
     lang = os.getenv("LANG", "en")
     if lang.startswith("pt"):
         return {
-            "used": "usado",
+            "used": "restantes",
             "week": "semana",
             "reset": "reiniciar",
         }
     return {
-        "used": "used",
+        "used": "remaining",
         "week": "week",
         "reset": "until reset",
     }
@@ -122,17 +122,16 @@ def format_usage(target: dict, model_name: str) -> str:
     i18n = get_i18n()
 
     interval_total = target.get("current_interval_total_count", 0)
-    # API inconsistency: despite the name, this field returns REMAINING credits
+    # The API field `current_interval_usage_count` returns the REMAINING
+    # credits (despite the name). Display the remaining percentage directly.
     interval_remaining = target.get("current_interval_usage_count", 0)
-    interval_used = max(interval_total - interval_remaining, 0)
-    interval_pct = (interval_used / interval_total * 100) if interval_total else 0
+    interval_pct = (interval_remaining / interval_total * 100) if interval_total else 0
     interval_reset_ms = target.get("remains_time", 0)
 
     weekly_total = target.get("current_weekly_total_count", 0)
-    # Same API inconsistency for the weekly field
+    # Same semantics for the weekly field
     weekly_remaining = target.get("current_weekly_usage_count", 0)
-    weekly_used = max(weekly_total - weekly_remaining, 0)
-    weekly_pct = (weekly_used / weekly_total * 100) if weekly_total else 0
+    weekly_pct = (weekly_remaining / weekly_total * 100) if weekly_total else 0
     weekly_reset_ms = target.get("weekly_remains_time", 0)
 
     return (
@@ -148,7 +147,7 @@ def main():
     # Load .env first so MINIMAX_MODEL is available
     api_key = load_api_key()
     model_name = os.getenv("MINIMAX_MODEL") or (
-        sys.argv[1] if len(sys.argv) > 1 else "MiniMax-M*"
+        sys.argv[1] if len(sys.argv) > 1 else "general"
     )
     target = get_model_data(api_key, model_name)
     print(format_usage(target, model_name))

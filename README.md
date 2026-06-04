@@ -70,19 +70,19 @@ Files generated in `dist/`:
 ### Check usage manually
 
 ```bash
-# Uses default model (MiniMax-M*)
+# Uses default model (general)
 minimax-statusline
 
 # Specify a model
-minimax-statusline MiniMax-M*
+minimax-statusline general
 
 # Or via environment variable
-MINIMAX_MODEL=MiniMax-M* minimax-statusline
+MINIMAX_MODEL=general minimax-statusline
 ```
 
 Output:
 ```
-[MiniMax-M*] 5H:8% used until reset:2h30m | week:1% used until reset:26h30m
+[general] 5H:8% remaining until reset:2h30m | week:1% remaining until reset:26h30m
 ```
 
 ## Claude Code (Statusline) Integration
@@ -98,9 +98,9 @@ Edit `C:\Users\YOUR_USER\.claude\settings.json`:
   "env": {
     "ANTHROPIC_BASE_URL": "https://api.minimax.io/anthropic",
     "ANTHROPIC_AUTH_TOKEN": "your_token_here",
-    "ANTHROPIC_MODEL": "MiniMax-M*",
+    "ANTHROPIC_MODEL": "general",
     "MINIMAX_API_KEY": "your_api_key_here",
-    "MINIMAX_MODEL": "MiniMax-M*"
+    "MINIMAX_MODEL": "general"
   },
   "statusLine": {
     "type": "command",
@@ -113,12 +113,12 @@ Edit `C:\Users\YOUR_USER\.claude\settings.json`:
 
 Line 1: Claude Code conversation context
 ```
-MiniMax-M*  Context |######----| 65% used
+general  Context |######----| 65% used
 ```
 
 Line 2: MiniMax plan usage
 ```
-[MiniMax-M*] 5H:8% used until reset:2h30m | week:1% used until reset:26h30m
+[general] 5H:8% remaining until reset:2h30m | week:1% remaining until reset:26h30m
 ```
 
 ### Fields
@@ -174,7 +174,7 @@ This project works with both. The `/token_plan/remains` endpoint returns Token P
 
 Token plans are shared across all text models:
 
-- `MiniMax-M*` - All MiniMax text models (use as filter)
+- `general` - All MiniMax text models (use as filter)
 - `speech-2.8-hd`, `speech-2.8-turbo`, etc.
 - `music-2.0`, `music-2.5+`, etc.
 - `MiniMax-Hailuo-02-*` (video)
@@ -187,7 +187,7 @@ The script filters by the model you are currently using.
 ```json
 {
   "model_remains": [{
-    "model_name": "MiniMax-M*",
+    "model_name": "general",
     "current_interval_total_count": 1500,
     "current_interval_usage_count": 119,
     "remains_time": 7200000,
@@ -299,19 +299,19 @@ Arquivos gerados em `dist/`:
 ### Verificar uso manualmente
 
 ```bash
-# Usa o modelo padrao (MiniMax-M*)
+# Usa o modelo padrao (general)
 minimax-statusline
 
 # Especifica um modelo
-minimax-statusline MiniMax-M*
+minimax-statusline general
 
 # Ou via variavel de ambiente
-MINIMAX_MODEL=MiniMax-M* minimax-statusline
+MINIMAX_MODEL=general minimax-statusline
 ```
 
 Saida:
 ```
-[MiniMax-M*] 5H:8% usado reiniciar:2h30m | semana:1% usado reiniciar:26h30m
+[general] 5H:8% restantes reiniciar:2h30m | semana:1% restantes reiniciar:26h30m
 ```
 
 ## Integracao com Claude Code (Statusline)
@@ -327,9 +327,9 @@ Edite `C:\Users\SEU_USUARIO\.claude\settings.json`:
   "env": {
     "ANTHROPIC_BASE_URL": "https://api.minimax.io/anthropic",
     "ANTHROPIC_AUTH_TOKEN": "seu_token_aqui",
-    "ANTHROPIC_MODEL": "MiniMax-M*",
+    "ANTHROPIC_MODEL": "general",
     "MINIMAX_API_KEY": "sua_api_key_aqui",
-    "MINIMAX_MODEL": "MiniMax-M*"
+    "MINIMAX_MODEL": "general"
   },
   "statusLine": {
     "type": "command",
@@ -342,12 +342,12 @@ Edite `C:\Users\SEU_USUARIO\.claude\settings.json`:
 
 Linha 1: contexto da conversa do Claude Code
 ```
-MiniMax-M*  Context |######----| 65% used
+general  Context |######----| 65% used
 ```
 
 Linha 2: uso do plano MiniMax
 ```
-[MiniMax-M*] 5H:8% usado reiniciar:2h30m | semana:1% usado reiniciar:26h30m
+[general] 5H:8% restantes reiniciar:2h30m | semana:1% restantes reiniciar:26h30m
 ```
 
 ### Campos
@@ -403,7 +403,7 @@ Este projeto funciona com ambos. O endpoint `/token_plan/remains` retorna dados 
 
 O plano de tokens e compartilhado entre todos os modelos de texto:
 
-- `MiniMax-M*` - Todos os modelos de texto MiniMax (use como filtro)
+- `general` - Todos os modelos de texto MiniMax (use como filtro)
 - `speech-2.8-hd`, `speech-2.8-turbo`, etc.
 - `music-2.0`, `music-2.5+`, etc.
 - `MiniMax-Hailuo-02-*` (video)
@@ -416,7 +416,7 @@ O script filtra pelo modelo que voce esta usando atualmente.
 ```json
 {
   "model_remains": [{
-    "model_name": "MiniMax-M*",
+    "model_name": "general",
     "current_interval_total_count": 1500,
     "current_interval_usage_count": 119,
     "remains_time": 7200000,

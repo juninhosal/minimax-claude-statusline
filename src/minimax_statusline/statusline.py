@@ -11,7 +11,7 @@ Usage (via Claude Code settings.json):
     }
 
 Environment variables:
-    MINIMAX_MODEL            Model name to show (default: MiniMax-M2.7)
+    MINIMAX_MODEL            Model name to show (default: general)
     MINIMAX_STATUSLINE_CMD   Full command to run check_usage (optional)
                              Defaults to installed package call.
 """
@@ -34,7 +34,7 @@ try:
 except ImportError:
     pass
 
-MODEL = os.getenv("MINIMAX_MODEL", "MiniMax-M2.7")
+MODEL = os.getenv("MINIMAX_MODEL", "general")
 
 
 def get_i18n():
