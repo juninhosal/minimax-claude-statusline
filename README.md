@@ -1,12 +1,12 @@
 # MiniMax Statusline
 
 <!-- ENGLISH -->
-Display **MiniMax Coding Plan** token usage directly in your **Claude Code** statusline.
+Display **MiniMax Token Plan** token usage directly in your **Claude Code** statusline.
 
 Shows in real time:
 - **Conversation context** (context window usage)
-- **5-hour cycle** (% used and time to reset)
-- **Weekly cycle** (% used and time to reset)
+- **5-hour cycle** (% used and time until reset)
+- **Weekly cycle** (% used and time until reset)
 
 ![Statusline example](en.png)
 
@@ -82,7 +82,7 @@ MINIMAX_MODEL=MiniMax-M* minimax-statusline
 
 Output:
 ```
-[MiniMax-M*] 5H:8% used reset:2h30m | week:1% used reset:26h30m
+[MiniMax-M*] 5H:8% used until reset:2h30m | week:1% used until reset:26h30m
 ```
 
 ## Claude Code (Statusline) Integration
@@ -118,7 +118,7 @@ MiniMax-M*  Context |######----| 65% used
 
 Line 2: MiniMax plan usage
 ```
-[MiniMax-M*] 5H:8% used reset:2h30m | week:1% used reset:26h30m
+[MiniMax-M*] 5H:8% used until reset:2h30m | week:1% used until reset:26h30m
 ```
 
 ### Fields
@@ -126,9 +126,9 @@ Line 2: MiniMax plan usage
 | Field | Description |
 |-------|-------------|
 | `5H` | Percentage used in the rolling 5-hour cycle |
-| `reset` | Time remaining until 5h cycle resets |
+| `reset` | Time remaining until 5h cycle reset (displayed as `until reset`) |
 | `week` | Percentage used in the weekly cycle |
-| `reset` | Time remaining until weekly reset |
+| `reset` | Time remaining until weekly reset (displayed as `until reset`) |
 | `Context` | Percentage of context window used in current conversation |
 
 ## Important: MiniMax only works on Claude Code CLI
@@ -157,7 +157,7 @@ MiniMax **does not work** on Claude Web, Claude Desktop, or any web/APP interfac
 ### Endpoint used
 
 ```
-GET https://api.minimax.io/v1/api/openplatform/coding_plan/remains
+GET https://www.minimax.io/v1/token_plan/remains
 Authorization: Bearer <MINIMAX_API_KEY>
 ```
 
@@ -165,10 +165,10 @@ Authorization: Bearer <MINIMAX_API_KEY>
 
 | Plan | Description |
 |-------|-------------|
-| **Pay-as-you-go** | Charged by actual token usage. Key: `Secret Key` |
-| **Coding Plan** | Monthly/weekly token limit. Key: `Coding Plan Key` |
+| **Pay-as-you-go** | Charged by actual token usage. Key: `API Key` |
+| **Token Plan** | Monthly/weekly token limit. Key: `Subscription Key` |
 
-This project works with both. The `/coding_plan/remains` endpoint returns Coding Plan data.
+This project works with both. The `/token_plan/remains` endpoint returns Token Plan data.
 
 ### Supported models
 
@@ -189,10 +189,10 @@ The script filters by the model you are currently using.
   "model_remains": [{
     "model_name": "MiniMax-M*",
     "current_interval_total_count": 1500,
-    "current_interval_usage_count": 1381,
+    "current_interval_usage_count": 119,
     "remains_time": 7200000,
     "current_weekly_total_count": 52500,
-    "current_weekly_usage_count": 52000,
+    "current_weekly_usage_count": 500,
     "weekly_remains_time": 90000000
   }],
   "base_resp": { "status_code": 0, "status_msg": "success" }
@@ -201,11 +201,11 @@ The script filters by the model you are currently using.
 
 | Field | Description |
 |-------|-------------|
-| `current_interval_total_count` | Total tokens in 5h cycle |
-| `current_interval_usage_count` | Tokens already used in 5h cycle |
+| `current_interval_total_count` | Total credits in 5h cycle |
+| `current_interval_usage_count` | Credits **remaining** in 5h cycle (despite the field name, the API returns the remaining balance, not the consumed amount) |
 | `remains_time` | Milliseconds until 5h cycle resets |
-| `current_weekly_total_count` | Total tokens in weekly cycle |
-| `current_weekly_usage_count` | Tokens already used this week |
+| `current_weekly_total_count` | Total credits in weekly cycle |
+| `current_weekly_usage_count` | Credits **remaining** this week (same naming caveat as above) |
 | `weekly_remains_time` | Milliseconds until weekly reset |
 
 ## Tips
@@ -214,12 +214,12 @@ The script filters by the model you are currently using.
 
 ```bash
 # Direct curl test
-curl -X GET "https://api.minimax.io/v1/api/openplatform/coding_plan/remains" \
+curl -X GET "https://www.minimax.io/v1/token_plan/remains" \
   -H "Authorization: Bearer $MINIMAX_API_KEY" \
   -H "Content-Type: application/json"
 ```
 
-If you receive `{"base_resp":{"status_code":1004,"status_msg":"cookie is missing, log in again"}}`, your API key may be a **Coding Plan Key** that requires browser login. Use a **Secret Key** for pure API key authentication.
+If you receive `{"base_resp":{"status_code":1004,"status_msg":"cookie is missing, log in again"}}`, your API key may be a **Token Plan (Subscription) Key** that requires browser login. Use a **Secret Key** for pure API key authentication.
 
 ### View all available models
 
@@ -230,14 +230,14 @@ minimax-statusline 2>&1 | grep "Modelos disponiveis"
 ---
 
 <!-- PORTUGUESE -->
-Exibe o uso de tokens do **MiniMax Coding Plan** diretamente na statusline do **Claude Code**.
+Exibe o uso de tokens do **MiniMax Token Plan** diretamente na statusline do **Claude Code**.
 
 ![Statusline example](pt-BR.png)
 
 Mostra em tempo real:
 - **Contexto da conversa** (uso do context window)
-- **Ciclo de 5 horas** (% usado e tempo para reset)
-- **Ciclo semanal** (% usado e tempo para reset)
+- **Ciclo de 5 horas** (% usado e tempo para reiniciar)
+- **Ciclo semanal** (% usado e tempo para reiniciar)
 
 ## Requisitos
 
@@ -311,7 +311,7 @@ MINIMAX_MODEL=MiniMax-M* minimax-statusline
 
 Saida:
 ```
-[MiniMax-M*] 5H:8% usado reset:2h30m | semana:1% usado reset:26h30m
+[MiniMax-M*] 5H:8% usado reiniciar:2h30m | semana:1% usado reiniciar:26h30m
 ```
 
 ## Integracao com Claude Code (Statusline)
@@ -347,7 +347,7 @@ MiniMax-M*  Context |######----| 65% used
 
 Linha 2: uso do plano MiniMax
 ```
-[MiniMax-M*] 5H:8% usado reset:2h30m | semana:1% usado reset:26h30m
+[MiniMax-M*] 5H:8% usado reiniciar:2h30m | semana:1% usado reiniciar:26h30m
 ```
 
 ### Campos
@@ -355,9 +355,9 @@ Linha 2: uso do plano MiniMax
 | Campo | Descricao |
 |-------|-----------|
 | `5H` | Porcentagem usada no ciclo rolante de 5 horas |
-| `reset` | Tempo restante para o ciclo de 5h resetar |
+| `reiniciar` | Tempo restante para o ciclo de 5h reiniciar |
 | `semana` | Porcentagem usada no ciclo semanal |
-| `reset` | Tempo restante para o ciclo semanal resetar |
+| `reiniciar` | Tempo restante para o ciclo semanal reiniciar |
 | `Context` | Porcentagem do context window ja usada na conversa atual |
 
 ## Importante: MiniMax so funciona no Claude Code CLI
@@ -386,7 +386,7 @@ O MiniMax **nao funciona** no Claude Web, Claude Desktop ou qualquer interface w
 ### Endpoint utilizado
 
 ```
-GET https://api.minimax.io/v1/api/openplatform/coding_plan/remains
+GET https://www.minimax.io/v1/token_plan/remains
 Authorization: Bearer <MINIMAX_API_KEY>
 ```
 
@@ -394,10 +394,10 @@ Authorization: Bearer <MINIMAX_API_KEY>
 
 | Plano | Descricao |
 |-------|-----------|
-| **Pay-as-you-go** | Cobra por uso real de tokens. Chave: `Secret Key` |
-| **Coding Plan** | Limite mensal/semanal de tokens. Chave: `Coding Plan Key` |
+| **Pay-as-you-go** | Cobra por uso real de tokens. Chave: `API Key` |
+| **Token Plan** | Limite mensal/semanal de tokens. Chave: `Subscription Key` |
 
-Este projeto funciona com ambos. O endpoint `/coding_plan/remains` retorna dados do Coding Plan.
+Este projeto funciona com ambos. O endpoint `/token_plan/remains` retorna dados do Token Plan.
 
 ### Modelos suportados
 
@@ -418,10 +418,10 @@ O script filtra pelo modelo que voce esta usando atualmente.
   "model_remains": [{
     "model_name": "MiniMax-M*",
     "current_interval_total_count": 1500,
-    "current_interval_usage_count": 1381,
+    "current_interval_usage_count": 119,
     "remains_time": 7200000,
     "current_weekly_total_count": 52500,
-    "current_weekly_usage_count": 52000,
+    "current_weekly_usage_count": 500,
     "weekly_remains_time": 90000000
   }],
   "base_resp": { "status_code": 0, "status_msg": "success" }
@@ -430,11 +430,11 @@ O script filtra pelo modelo que voce esta usando atualmente.
 
 | Campo | Descricao |
 |-------|-----------|
-| `current_interval_total_count` | Total de tokens do ciclo de 5h |
-| `current_interval_usage_count` | Tokens ja usados no ciclo de 5h |
+| `current_interval_total_count` | Total de creditos do ciclo de 5h |
+| `current_interval_usage_count` | Creditos **restantes** no ciclo de 5h (apesar do nome, a API retorna o saldo restante, nao o consumido) |
 | `remains_time` | Milissegundos ate o reset do ciclo de 5h |
-| `current_weekly_total_count` | Total de tokens do ciclo semanal |
-| `current_weekly_usage_count` | Tokens ja usados na semana |
+| `current_weekly_total_count` | Total de creditos do ciclo semanal |
+| `current_weekly_usage_count` | Creditos **restantes** na semana (mesma observacao sobre o nome do campo) |
 | `weekly_remains_time` | Milissegundos ate o reset semanal |
 
 ## Dicas
@@ -443,12 +443,12 @@ O script filtra pelo modelo que voce esta usando atualmente.
 
 ```bash
 # Teste direto com curl
-curl -X GET "https://api.minimax.io/v1/api/openplatform/coding_plan/remains" \
+curl -X GET "https://www.minimax.io/v1/token_plan/remains" \
   -H "Authorization: Bearer $MINIMAX_API_KEY" \
   -H "Content-Type: application/json"
 ```
 
-Se receber `{"base_resp":{"status_code":1004,"status_msg":"cookie is missing, log in again"}}`, sua API key pode ser do tipo **Coding Plan Key** que exige login via browser. Use uma **Secret Key** para autenticacao puramente por API key.
+Se receber `{"base_resp":{"status_code":1004,"status_msg":"cookie is missing, log in again"}}`, sua API key pode ser do tipo **Token Plan (Subscription) Key** que exige login via browser. Use uma **Secret Key** para autenticacao puramente por API key.
 
 ### Ver todos os modelos disponiveis
 

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Python package that displays MiniMax Coding Plan token usage directly in the Claude Code CLI statusline. The statusline shows 5-hour cycle usage, weekly cycle usage, and conversation context window consumption.
+Python package that displays MiniMax Token Plan token usage directly in the Claude Code CLI statusline. The statusline shows 5-hour cycle usage, weekly cycle usage, and conversation context window consumption.
 
 ## Commands
 
@@ -48,7 +48,7 @@ src/minimax_statusline/
 - `MINIMAX_ENV_PATH` - Custom .env file path
 - `MINIMAX_STATUSLINE_CMD` - Custom command for check_usage in statusline mode
 
-**API endpoint:** `GET https://api.minimax.io/v1/api/openplatform/coding_plan/remains`
+**API endpoint:** `GET https://www.minimax.io/v1/token_plan/remains`
 
 ## Claude Code Integration
 
