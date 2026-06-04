@@ -40,3 +40,8 @@ jobs:
       - name: Validate CLI module
         run: |
           python -c "from minimax_statusline.cli import main; print('CLI module loaded successfully')"
+
+      - name: Run tests
+        run: |
+          pip install pytest
+          pytest tests/ -v

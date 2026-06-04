@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "minimax-statusline"
-version = "1.0.0"
+version = "1.1.0"
 description = "Display MiniMax token usage directly in your Claude Code statusline"
 readme = "README.md"
 license = {text = "MIT"}
@@ -27,6 +27,9 @@ dependencies = [
     "requests>=2.28.0",
     "python-dotenv>=0.19.0",
 ]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
 
 [project.scripts]
 minimax-statusline = "minimax_statusline.cli:main"
