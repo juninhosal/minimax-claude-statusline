@@ -117,21 +117,40 @@ def get_i18n():
     }
 
 
+def _remaining_pct(target: dict, percent_key: str, total_key: str, usage_key: str) -> float:
+    """Return the remaining percentage.
+
+    Prefer the explicit `*_remaining_percent` field returned by the
+    Token Plan API (most reliable, already computed server-side).
+    Fall back to deriving it from `total` and `usage_count` for other
+    endpoints/plans that don't expose the percent field directly.
+    """
+    pct = target.get(percent_key)
+    if pct is not None:
+        return float(pct)
+    total = target.get(total_key, 0)
+    remaining = target.get(usage_key, 0)
+    return (remaining / total * 100) if total else 0
+
+
 def format_usage(target: dict, model_name: str) -> str:
     """Format usage data as a single-line string."""
     i18n = get_i18n()
 
-    interval_total = target.get("current_interval_total_count", 0)
-    # The API field `current_interval_usage_count` returns the REMAINING
-    # credits (despite the name). Display the remaining percentage directly.
-    interval_remaining = target.get("current_interval_usage_count", 0)
-    interval_pct = (interval_remaining / interval_total * 100) if interval_total else 0
+    interval_pct = _remaining_pct(
+        target,
+        percent_key="current_interval_remaining_percent",
+        total_key="current_interval_total_count",
+        usage_key="current_interval_usage_count",
+    )
     interval_reset_ms = target.get("remains_time", 0)
 
-    weekly_total = target.get("current_weekly_total_count", 0)
-    # Same semantics for the weekly field
-    weekly_remaining = target.get("current_weekly_usage_count", 0)
-    weekly_pct = (weekly_remaining / weekly_total * 100) if weekly_total else 0
+    weekly_pct = _remaining_pct(
+        target,
+        percent_key="current_weekly_remaining_percent",
+        total_key="current_weekly_total_count",
+        usage_key="current_weekly_usage_count",
+    )
     weekly_reset_ms = target.get("weekly_remains_time", 0)
 
     return (
