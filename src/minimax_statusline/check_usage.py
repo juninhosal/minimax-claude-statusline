@@ -1,8 +1,8 @@
 """
-Check MiniMax Coding Plan token usage via API.
+Check MiniMax Token Plan token usage via API.
 
 API Endpoint:
-    GET https://api.minimax.io/v1/api/openplatform/coding_plan/remains
+    GET https://www.minimax.io/v1/token_plan/remains
 
 Usage:
     python -m minimax_statusline.check_usage [model_name]
@@ -63,7 +63,7 @@ def get_model_data(api_key: str, model_name: str) -> dict | None:
         "Content-Type": "application/json",
     }
 
-    url = "https://api.minimax.io/v1/api/openplatform/coding_plan/remains"
+    url = "https://www.minimax.io/v1/token_plan/remains"
 
     try:
         resp = requests.get(url, headers=headers, timeout=30)
@@ -106,14 +106,14 @@ def get_i18n():
     lang = os.getenv("LANG", "en")
     if lang.startswith("pt"):
         return {
-            "used": "restante",
+            "used": "usado",
             "week": "semana",
-            "reset": "reset",
+            "reset": "reiniciar",
         }
     return {
         "used": "used",
         "week": "week",
-        "reset": "reset",
+        "reset": "until reset",
     }
 
 
@@ -122,15 +122,17 @@ def format_usage(target: dict, model_name: str) -> str:
     i18n = get_i18n()
 
     interval_total = target.get("current_interval_total_count", 0)
-    interval_used = target.get("current_interval_usage_count", 0)
-    interval_remaining = interval_total - interval_used
-    interval_pct = 100 - (interval_remaining / interval_total * 100) if interval_total else 0
+    # API inconsistency: despite the name, this field returns REMAINING credits
+    interval_remaining = target.get("current_interval_usage_count", 0)
+    interval_used = max(interval_total - interval_remaining, 0)
+    interval_pct = (interval_used / interval_total * 100) if interval_total else 0
     interval_reset_ms = target.get("remains_time", 0)
 
     weekly_total = target.get("current_weekly_total_count", 0)
-    weekly_used = target.get("current_weekly_usage_count", 0)
-    weekly_remaining = weekly_total - weekly_used
-    weekly_pct = 100 - (weekly_remaining / weekly_total * 100) if weekly_total else 0
+    # Same API inconsistency for the weekly field
+    weekly_remaining = target.get("current_weekly_usage_count", 0)
+    weekly_used = max(weekly_total - weekly_remaining, 0)
+    weekly_pct = (weekly_used / weekly_total * 100) if weekly_total else 0
     weekly_reset_ms = target.get("weekly_remains_time", 0)
 
     return (
