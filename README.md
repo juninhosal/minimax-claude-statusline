@@ -188,12 +188,14 @@ The script filters by the model you are currently using.
 {
   "model_remains": [{
     "model_name": "general",
-    "current_interval_total_count": 1500,
-    "current_interval_usage_count": 119,
-    "remains_time": 7200000,
-    "current_weekly_total_count": 52500,
-    "current_weekly_usage_count": 500,
-    "weekly_remains_time": 90000000
+    "current_interval_remaining_percent": 71,
+    "current_weekly_remaining_percent": 71,
+    "remains_time": 17000570,
+    "weekly_remains_time": 290043970,
+    "current_interval_total_count": 0,
+    "current_interval_usage_count": 0,
+    "current_weekly_total_count": 0,
+    "current_weekly_usage_count": 0
   }],
   "base_resp": { "status_code": 0, "status_msg": "success" }
 }
@@ -201,12 +203,13 @@ The script filters by the model you are currently using.
 
 | Field | Description |
 |-------|-------------|
-| `current_interval_total_count` | Total credits in 5h cycle |
-| `current_interval_usage_count` | Credits **remaining** in 5h cycle (despite the field name, the API returns the remaining balance, not the consumed amount) |
+| `current_interval_remaining_percent` | **Authoritative** percent of credits remaining in 5h cycle (used by the script) |
+| `current_weekly_remaining_percent` | **Authoritative** percent of credits remaining in the weekly cycle (used by the script) |
 | `remains_time` | Milliseconds until 5h cycle resets |
-| `current_weekly_total_count` | Total credits in weekly cycle |
-| `current_weekly_usage_count` | Credits **remaining** this week (same naming caveat as above) |
-| `weekly_remains_time` | Milliseconds until weekly reset |
+| `weekly_remains_time` | Milliseconds until weekly cycle resets |
+| `current_interval_total_count` | Total credits in 5h cycle (often 0 for `general`; used as fallback) |
+| `current_interval_usage_count` | Credits remaining in 5h cycle (often 0 for `general`; used as fallback) |
+| `current_weekly_usage_count` | Credits remaining in weekly cycle (often 0 for `general`; used as fallback) |
 
 ## Tips
 
